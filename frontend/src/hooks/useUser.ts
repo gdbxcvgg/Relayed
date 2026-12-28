@@ -1,15 +1,14 @@
-import {use} from 'react'
-import UserContext from '../contexts/UserContext';
+import { use } from "react"
+import UserContext from "../contexts/UserContext"
 
 const useUser = () => {
-    const context = use(UserContext)
+  const context = use(UserContext)
 
-    if(!context) {
-        throw Error('useUser needs to be inside UserContext')
-    }
+  if (!context) {
+    throw Error("useUser needs to be inside UserContext")
+  }
 
-    return context
+  return context
 }
 
-
-export default useUser;
+export default useUser

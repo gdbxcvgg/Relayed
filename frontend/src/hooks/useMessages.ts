@@ -1,15 +1,14 @@
-import {use} from 'react'
-import MessagesContext from '../contexts/MessagesContext';
+import { use } from "react"
+import MessagesContext from "../contexts/MessagesContext"
 
 const useMessages = () => {
-    const context = use(MessagesContext)
+  const context = use(MessagesContext)
 
-    if(!context) {
-        throw Error('useMessages needs to be inside MessagesContext')
-    }
+  if (!context) {
+    throw Error("useMessages needs to be inside MessagesContext")
+  }
 
-    return context
+  return context
 }
 
-
-export default useMessages;
+export default useMessages

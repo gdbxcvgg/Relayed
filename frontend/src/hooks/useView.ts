@@ -1,14 +1,14 @@
-import { use } from "react";
-import ViewContext from "../contexts/ViewContext";
+import { use } from "react"
+import ViewContext from "../contexts/ViewContext"
 
 const useView = () => {
-    const context = use(ViewContext)
+  const context = use(ViewContext)
 
-    if(!context) {
-        throw Error('useUser needs to be inside UserContext')
-    }
+  if (!context) {
+    throw Error("useUser needs to be inside UserContext")
+  }
 
-    return context
+  return context
 }
 
 export default useView

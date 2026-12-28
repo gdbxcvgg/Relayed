@@ -1,16 +1,14 @@
-import {use} from 'react'
-import ServerContext from '../contexts/ServerContext';
+import { use } from "react"
+import ServerContext from "../contexts/ServerContext"
 
 const useServer = () => {
-    const context = use(ServerContext)
+  const context = use(ServerContext)
 
+  if (!context) {
+    throw Error("useServer needs to be inside ServerProvider")
+  }
 
-    if(!context) {
-        throw Error('useServer needs to be inside ServerProvider')
-    }
-
-    return context
+  return context
 }
 
-
-export default useServer;
+export default useServer

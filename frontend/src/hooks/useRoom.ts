@@ -1,15 +1,14 @@
-import {use} from 'react'
-import RoomContext from '../contexts/RoomContext';
+import { use } from "react"
+import RoomContext from "../contexts/RoomContext"
 
 const useRoom = () => {
-    const context = use(RoomContext)
+  const context = use(RoomContext)
 
-    if(!context) {
-        throw Error('useRoom needs to be inside RoomContext')
-    }
+  if (!context) {
+    throw Error("useRoom needs to be inside RoomContext")
+  }
 
-    return context
+  return context
 }
 
-
-export default useRoom;
+export default useRoom

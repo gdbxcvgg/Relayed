@@ -1,11 +1,11 @@
-import { createContext } from "react";
-import type { RoomType } from "../types/room";
+import { createContext } from "react"
+import type { RoomType } from "../types/room"
 
 interface RoomProps {
-    room: RoomType | null;
-    setRoom: (roomId: string) => void;
+  room: RoomType | null
+  setRoom: (roomId: string) => void
 }
 
-const RoomContext = createContext<RoomProps | null>(null);
+const RoomContext = createContext<RoomProps | null>(null)
 
-export default RoomContext;
+export default RoomContext

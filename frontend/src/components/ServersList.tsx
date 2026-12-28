@@ -1,16 +1,16 @@
-import useUser from "../hooks/useUser";
-import NavIcon from "./NavIcon";
+import useUser from "../hooks/useUser"
+import NavIcon from "./NavIcon"
 
 const ServersList = () => {
-    const { servers } = useUser();
+  const { servers } = useUser()
 
-    return (
-        <>
-            {servers?.map((server) => (
-                <NavIcon server={server} key={server.id} />
-            ))}
-        </>
-    );
-};
+  return (
+    <>
+      {servers?.map((server) => (
+        <NavIcon server={server} key={server.id} />
+      ))}
+    </>
+  )
+}
 
-export default ServersList;
+export default ServersList

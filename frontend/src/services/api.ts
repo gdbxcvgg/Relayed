@@ -1,30 +1,27 @@
-import axios from "axios";
-import { refresh, isTokenExpired} from "./auth";
-
-
+import axios from "axios"
+import { refresh, isTokenExpired } from "./auth"
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL,
+  baseURL: import.meta.env.VITE_API_BASE_URL,
 })
 
-
 api.interceptors.request.use(async (config) => {
-    let access = localStorage.getItem('access') 
-    
-    if (access && isTokenExpired(access)) {
-        localStorage.removeItem('access')
+  let access = localStorage.getItem("access")
 
-        await refresh()
-        access = localStorage.getItem('access')
-    }
+  if (access && isTokenExpired(access)) {
+    localStorage.removeItem("access")
 
-    if (access){
-        config.headers.Authorization = `Bearer ${access}`
-    }
+    await refresh()
+    access = localStorage.getItem("access")
+  }
 
-    config.validateStatus = () => true
+  if (access) {
+    config.headers.Authorization = `Bearer ${access}`
+  }
 
-    return config
+  config.validateStatus = () => true
+
+  return config
 })
 
 export default api

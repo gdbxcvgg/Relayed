@@ -1,12 +1,10 @@
 @import "tailwindcss";
 
 :root {
-    
-    --bg-main: #0C0C0C;
-    --bg-secondary: #050505;
-    --border-color: #323232;
+  --bg-main: #0c0c0c;
+  --bg-secondary: #050505;
+  --border-color: #323232;
 }
-
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;

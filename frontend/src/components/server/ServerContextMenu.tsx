@@ -1,91 +1,84 @@
-import { useNavigate } from "react-router";
-import api from "../../services/api";
-import useUser from "../../hooks/useUser";
-import type { ServerType } from "../../types/server";
+import { useNavigate } from "react-router"
+import api from "../../services/api"
+import useUser from "../../hooks/useUser"
+import type { ServerType } from "../../types/server"
 
 interface ServerContextMenuProps {
-    server: ServerType;
-    onClose: () => void;
-    handleServerInvite: () => void;
+  server: ServerType
+  onClose: () => void
+  handleServerInvite: () => void
 }
 
 interface MenuItemProps {
-    text: string;
-    onClick: () => void;
-    className?: string;
-    disabled?: boolean;
+  text: string
+  onClick: () => void
+  className?: string
+  disabled?: boolean
 }
 
 const MenuDivisor = () => {
-    return <div className="w-full h-0.25 min-h-0.25 bg-[#323232]"></div>;
-};
+  return <div className="w-full h-0.25 min-h-0.25 bg-[#323232]"></div>
+}
 
 const MenuItem = ({ text, onClick, className, disabled }: MenuItemProps) => {
-    return (
-        <button
-            onClick={onClick}
-            disabled={disabled}
-            className="w-50 h-8 enabled:hover:bg-[#202020] enabled:hover:cursor-pointer enabled:active:bg-[#323232] rounded-md flex items-center px-1 disabled:text-[#2e2e2e]"
-        >
-            <div className={className}>{text}</div>
-        </button>
-    );
-};
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className="w-50 h-8 enabled:hover:bg-[#202020] enabled:hover:cursor-pointer enabled:active:bg-[#323232] rounded-md flex items-center px-1 disabled:text-[#2e2e2e]"
+    >
+      <div className={className}>{text}</div>
+    </button>
+  )
+}
 
-const ServerContextMenu = ({
-    server,
-    onClose,
-    handleServerInvite,
-}: ServerContextMenuProps) => {
-    const navigate = useNavigate();
-    const { user } = useUser();
+const ServerContextMenu = ({ server, onClose, handleServerInvite }: ServerContextMenuProps) => {
+  const navigate = useNavigate()
+  const { user } = useUser()
 
-    const copyServerId = async () => {
-        await navigator.clipboard.writeText(server.id);
-        onClose();
-    };
+  const copyServerId = async () => {
+    await navigator.clipboard.writeText(server.id)
+    onClose()
+  }
 
-    const handleLeave = async () => {
-        const res = await api.delete(`users/@me/servers/${server.id}/member`);
-        if (res.status !== 204) return;
-        onClose();
-        navigate("/app", { replace: true });
-    };
+  const handleLeave = async () => {
+    const res = await api.delete(`users/@me/servers/${server.id}/member`)
+    if (res.status !== 204) return
+    onClose()
+    navigate("/app", { replace: true })
+  }
 
-    const handleServerSettings = () => {
-        navigate(`server/${server.id}/settings`);
-    };
+  const handleServerSettings = () => {
+    navigate(`server/${server.id}/settings`)
+  }
 
-    return (
-        <div className="flex flex-col z-100 items-center min-w-8 justify-center gap-2">
-            <MenuItem text="Copy Server ID" onClick={copyServerId} />
+  return (
+    <div className="flex flex-col z-100 items-center min-w-8 justify-center gap-2">
+      <MenuItem text="Copy Server ID" onClick={copyServerId} />
 
-            <MenuDivisor />
+      <MenuDivisor />
 
-            <MenuItem text="Invite to Server" onClick={handleServerInvite} />
+      <MenuItem text="Invite to Server" onClick={handleServerInvite} />
 
-            {server.owner.id === user?.id && (
-                <>
-                    <MenuDivisor />
-                    <MenuItem
-                        text="Server Settings"
-                        onClick={handleServerSettings}
-                    />
-                </>
-            )}
+      {server.owner.id === user?.id && (
+        <>
+          <MenuDivisor />
+          <MenuItem text="Server Settings" onClick={handleServerSettings} />
+        </>
+      )}
 
-            {server.owner.id !== user?.id && (
-                <>
-                    <MenuDivisor />
-                    <MenuItem
-                        text="Leave Server"
-                        onClick={handleLeave}
-                        className="text-red-500 hover:text-red-600"
-                    />
-                </>
-            )}
-        </div>
-    );
-};
+      {server.owner.id !== user?.id && (
+        <>
+          <MenuDivisor />
+          <MenuItem
+            text="Leave Server"
+            onClick={handleLeave}
+            className="text-red-500 hover:text-red-600"
+          />
+        </>
+      )}
+    </div>
+  )
+}
 
-export default ServerContextMenu;
+export default ServerContextMenu

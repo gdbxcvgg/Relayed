@@ -1,11 +1,11 @@
-import { Outlet } from "react-router";
+import { Outlet } from "react-router"
 
 const DefaultLayout = () => {
-    return (
-        <div className="bg-(--bg-main) h-dvh text-white flex flex-row max-w-dvw w-dvw">
-            <Outlet />
-        </div>
-    );
-};
+  return (
+    <div className="bg-(--bg-main) h-dvh text-white flex flex-row max-w-dvw w-dvw">
+      <Outlet />
+    </div>
+  )
+}
 
-export default DefaultLayout;
+export default DefaultLayout
