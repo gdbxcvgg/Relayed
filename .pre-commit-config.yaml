@@ -1,0 +1,48 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+        exclude: (^|/)tsconfig[^/]*\.json$
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=1024']
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.6
+    hooks:
+      - id: ruff-check
+        args: ['--fix', '--show-fixes']
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.9.6
+    hooks:
+      - id: prettier
+        files: ^frontend/
+
+  - repo: local
+    hooks:
+      - id: ts-typecheck
+        name: TypeScript typecheck
+        entry: npm run typecheck --prefix frontend
+        language: system
+        pass_filenames: false
+        files: \.(ts|tsx)$
+      - id: eslint
+        name: ESLint
+        entry: npm run lint --prefix frontend
+        language: system
+        pass_filenames: false
+        files: \.(js|jsx|ts|tsx)$
