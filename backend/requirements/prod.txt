@@ -1,0 +1,4 @@
+-r base.txt
+
+psycopg==3.3.4
+psycopg-binary==3.3.4
