@@ -1,0 +1,82 @@
+name: Lint and Format
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+    paths:
+      - '.github/workflows/lint.yml'
+      - 'backend/**'
+      - 'frontend/**'
+  push:
+    branches:
+      - main
+      - dev
+    paths:
+      - '.github/workflows/django-tests.yml'
+      - 'backend/**'
+
+jobs:
+  ruff:
+    name: Ruff (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ['3.14']
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Ruff
+        run: pip install ruff==0.16.6
+
+      - name: Ruff check
+        working-directory: backend
+        run: ruff check . --show-fixes
+
+      - name: Ruff format check
+        working-directory: backend
+        run: ruff format --check .
+
+  prettier:
+    name: Prettier (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: ['22']
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Prettier check
+        working-directory: frontend
+        run: npx prettier --check .
+
+      - name: ESLint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: TypeScript typecheck
+        working-directory: frontend
+        run: npm run typecheck
