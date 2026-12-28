@@ -23,10 +23,10 @@ class MessageRetrieveUpdateDeleteAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Message.objects.all()
 
     perm_server_path = "room.server"
-    permission_classes = [
+    permission_classes = (
         IsAuthenticated,
         IsServerOwner | IsMessageAuthor | IsServerMember & ReadOnly,
-    ]
+    )
 
     def get_object(self):
         room = get_object_or_404(Room, pk=self.kwargs["room_pk"], is_deleted=False)
@@ -42,7 +42,6 @@ class MessageRetrieveUpdateDeleteAPIView(generics.RetrieveUpdateDestroyAPIView):
         return message
 
     def perform_update(self, serializer):
-        message = self.get_object()
         serializer.save(edited_at=timezone.now())
 
     def perform_destroy(self, instance):
@@ -62,9 +61,7 @@ class MessageListCreateAPIView(generics.ListCreateAPIView):
         ):
             raise PermissionDenied
 
-        return models.Message.valid_objects.filter(room=room).select_related(
-            "author", "room"
-        )
+        return models.Message.valid_objects.filter(room=room).select_related("author", "room")
 
     def perform_create(self, serializer):
         room = get_object_or_404(Room, pk=self.kwargs["room_pk"])

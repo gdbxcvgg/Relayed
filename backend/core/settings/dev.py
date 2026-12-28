@@ -8,7 +8,7 @@ MIDDLEWARE.insert(1, "debug_toolbar.middleware.DebugToolbarMiddleware")
 
 DATABASES = {
     "default": {
-        "ENGINE": f'django.db.backends.{env("DJANGO_DB_ENGINE")}',
+        "ENGINE": f"django.db.backends.{env('DJANGO_DB_ENGINE')}",
         "NAME": env("DJANGO_DB_NAME", default=BASE_DIR / "db.sqlite3"),
         "USER": env("DJANGO_DB_USER", default=None),
         "PASSWORD": env("DJANGO_DB_PASSWORD", default=None),

@@ -16,8 +16,10 @@ class IsServerOwner(permissions.BasePermission):
 
     def has_object_permission(self, request, view, obj):
         if not hasattr(view, "perm_server_path"):
+            class_name = self.__class__.__name__
+
             raise AttributeError(
-                f"You need to add perm_server_path if you want to use {self.__class__.__name__} permission"
+                f"You need to add perm_server_path if you want to use {class_name} permission"
             )
 
         server = self._get_nested_attribute(view.perm_server_path, obj)
@@ -39,8 +41,10 @@ class IsServerMember(permissions.BasePermission):
 
     def has_object_permission(self, request, view, obj):
         if not hasattr(view, "perm_server_path"):
+            class_name = self.__class__.__name__
+
             raise AttributeError(
-                f"You need to add perm_server_path if you want to use {self.__class__.__name__} permission"
+                f"You need to add perm_server_path if you want to use {class_name} permission"
             )
 
         server = self._get_nested_attribute(view.perm_server_path, obj)

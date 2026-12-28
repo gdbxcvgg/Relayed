@@ -1,7 +1,6 @@
 from asgiref.sync import async_to_sync
 from channels import auth
 from channels.generic import websocket
-from django.shortcuts import get_object_or_404
 
 from rooms.models import Room
 from servers.models import Server, ServerMember
@@ -54,10 +53,8 @@ class GatewayConsumer(websocket.JsonWebsocketConsumer):
 
         if not serializer.is_valid():
             return self.close()
-        try:
-            server_id = serializer.validated_data["server_id"]
-        except:
-            server_id = None
+
+        server_id = serializer.validated_data.get("server_id")
 
         if server_id:
             server = self.get_object(Server, pk=server_id)

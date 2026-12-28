@@ -5,4 +5,4 @@ class RoomsConfig(AppConfig):
     name = "rooms"
 
     def ready(self):
-        from . import signals
+        from . import signals  # noqa: F401

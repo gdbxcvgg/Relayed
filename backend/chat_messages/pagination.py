@@ -3,8 +3,6 @@ from rest_framework.pagination import BasePagination
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from .models import Message
-
 
 class BeforeLimitPagination(BasePagination):
     before_query_param = "before"
@@ -17,9 +15,7 @@ class BeforeLimitPagination(BasePagination):
 
     def get_limit(self, request: Request):
         try:
-            return min(
-                int(request.query_params[self.limit_query_param]), self.max_limit
-            )
+            return min(int(request.query_params[self.limit_query_param]), self.max_limit)
         except (KeyError, ValueError):
             return self.default_limit
 
@@ -38,10 +34,7 @@ class BeforeLimitPagination(BasePagination):
             return []
 
         if self.before:
-            try:
-                return queryset.filter(id__lt=self.before)[: self.limit]
-            except:
-                return []
+            return queryset.filter(id__lt=self.before)[: self.limit]
 
         return queryset[: self.limit]
 

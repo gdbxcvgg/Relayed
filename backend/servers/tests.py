@@ -52,9 +52,7 @@ class ServerInviteTestCase(TestCase):
 
         self.SERVER_NAME = "Test Server"
 
-        self.server = models.Server.objects.create(
-            owner=self.user, name=self.SERVER_NAME
-        )
+        self.server = models.Server.objects.create(owner=self.user, name=self.SERVER_NAME)
 
         self.MAX_USES = 100
 

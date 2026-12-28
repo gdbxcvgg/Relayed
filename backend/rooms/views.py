@@ -1,8 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.db.models import Count
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
-from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
@@ -19,7 +18,7 @@ class RoomRetrieveUpdateDeleteAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Room.objects.select_related("server")
 
     perm_server_path = "server"
-    permission_classes = [IsAuthenticated, IsServerOwner | IsServerMember & ReadOnly]
+    permission_classes = (IsAuthenticated, IsServerOwner | IsServerMember & ReadOnly)
 
     def get_object(self):
         qs = self.get_queryset()
@@ -70,9 +69,7 @@ class DMRoomListCreateAPIView(generics.ListCreateAPIView):
 
         qs = self.get_queryset()
 
-        existing_room = (
-            qs.filter(recipients=recipients[0]).filter(num_recipients=2).first()
-        )
+        existing_room = qs.filter(recipients=recipients[0]).filter(num_recipients=2).first()
 
         if recipients_count == 1 and existing_room:
             data = self.get_serializer(existing_room).data
@@ -81,6 +78,4 @@ class DMRoomListCreateAPIView(generics.ListCreateAPIView):
         self.perform_create(serializer)
 
         headers = self.get_success_headers(serializer.data)
-        return Response(
-            serializer.data, status=status.HTTP_201_CREATED, headers=headers
-        )
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)

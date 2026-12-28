@@ -1,0 +1,11 @@
+ extend-exclude = [
+    "**/migrations/*",
+]
+
+line-length = 100
+
+[lint]
+extend-select = ["DJ", "E"]
+
+[format]
+line-ending = "lf"

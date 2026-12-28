@@ -7,7 +7,7 @@ from . import models
 
 @admin.register(models.Room)
 class RoomAdmin(admin.ModelAdmin):
-    list_display = [
+    list_display = (
         "id",
         "name",
         "room_type",
@@ -15,11 +15,11 @@ class RoomAdmin(admin.ModelAdmin):
         "server",
         "parent",
         "is_deleted",
-    ]
+    )
 
-    readonly_fields = ["id", "created_at"]
+    readonly_fields = ("id", "created_at")
 
-    fieldsets = [
+    fieldsets = (
         [
             "Basic Info",
             {
@@ -33,7 +33,7 @@ class RoomAdmin(admin.ModelAdmin):
             },
         ],
         ["Other", {"fields": ["created_at", "is_deleted"]}],
-    ]
+    )
 
     def get_fieldsets(self, request, obj=None):
         fs = deepcopy(self.fieldsets)

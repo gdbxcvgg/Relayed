@@ -5,4 +5,4 @@ class ChatMessagesConfig(AppConfig):
     name = "chat_messages"
 
     def ready(self):
-        from . import signals
+        from . import signals  # noqa: F401

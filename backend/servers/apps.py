@@ -5,4 +5,4 @@ class ServersConfig(AppConfig):
     name = "servers"
 
     def ready(self):
-        from . import signals
+        from . import signals  # noqa: F401

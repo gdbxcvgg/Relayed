@@ -5,7 +5,7 @@ DEBUG = False
 
 DATABASES = {
     "default": {
-        "ENGINE": f'django.db.backends.{env("DJANGO_DB_ENGINE")}',
+        "ENGINE": f"django.db.backends.{env('DJANGO_DB_ENGINE')}",
         "NAME": env("DJANGO_DB_NAME"),
         "USER": env("DJANGO_DB_USER"),
         "PASSWORD": env("DJANGO_DB_PASSWORD"),

@@ -15,7 +15,7 @@ class MessageSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Message
-        fields = [
+        fields = (
             "id",
             "content",
             "author",
@@ -23,7 +23,7 @@ class MessageSerializer(serializers.ModelSerializer):
             "created_at",
             "edited_at",
             "nonce",
-        ]
+        )
 
     def create(self, validated_data):
         validated_data.pop("nonce", None)
@@ -36,4 +36,4 @@ class MessageDeletedSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Message
-        fields = ["id", "room_id"]
+        fields = ("id", "room_id")

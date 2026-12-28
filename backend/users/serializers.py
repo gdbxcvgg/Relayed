@@ -11,7 +11,13 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["email", "username", "date_of_birth", "display_name", "password"]
+        fields = (
+            "email",
+            "username",
+            "date_of_birth",
+            "display_name",
+            "password",
+        )
 
     def validate_email(self, email: str):
         if User.objects.filter(email=email.lower()).exists():
@@ -37,7 +43,12 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "username", "display_name", "avatar"]
+        fields = (
+            "id",
+            "username",
+            "display_name",
+            "avatar",
+        )
 
 
 class SelfUserSerializer(serializers.ModelSerializer):
@@ -45,19 +56,21 @@ class SelfUserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "username", "display_name", "avatar", "email"]
+        fields = (
+            "id",
+            "username",
+            "display_name",
+            "avatar",
+            "email",
+        )
 
     def validate_username(self, username):
         user = self.context["request"].user
         if User.objects.filter(username=username).exclude(pk=user.id).exists():
             raise ValidationError("User with this username already exists.")
         if len(username) < 2:
-            raise ValidationError(
-                "Username is too short. Minimum 2 characters are required."
-            )
+            raise ValidationError("Username is too short. Minimum 2 characters are required.")
         if len(username) > 64:
-            raise ValidationError(
-                "Username is too long. Maximum 64 characters are allowed."
-            )
+            raise ValidationError("Username is too long. Maximum 64 characters are allowed.")
 
         return username

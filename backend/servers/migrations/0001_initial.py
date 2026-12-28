@@ -10,7 +10,6 @@ import servers.utils
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [

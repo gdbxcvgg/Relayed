@@ -5,16 +5,16 @@ from . import models
 
 @admin.register(models.Server)
 class ServerAdmin(admin.ModelAdmin):
-    list_display = ["id", "name", "owner", "created_at"]
-    readonly_fields = ["id", "created_at"]
+    list_display = ("id", "name", "owner", "created_at")
+    readonly_fields = ("id", "created_at")
 
-    fieldsets = [
+    fieldsets = (
         ["Basic Info", {"fields": ["id", "name"]}],
         ["Related Objects", {"fields": ["owner"]}],
         ["Dates", {"fields": ["created_at"]}],
         ["Icon", {"fields": ["icon"]}],
         ["State Flags", {"fields": ["is_deleted"]}],
-    ]
+    )
 
     def get_queryset(self, request):
         qs = super().get_queryset(request=request)
@@ -23,7 +23,7 @@ class ServerAdmin(admin.ModelAdmin):
 
 @admin.register(models.ServerInvite)
 class ServerInviteAdmin(admin.ModelAdmin):
-    list_display = [
+    list_display = (
         "id",
         "server",
         "inviter",
@@ -33,24 +33,24 @@ class ServerInviteAdmin(admin.ModelAdmin):
         "uses",
         "max_uses",
         "is_expired",
-    ]
+    )
 
-    fieldsets = [
+    fieldsets = (
         ["Basic Info", {"fields": ["id", "code"]}],
         ["Related Objects", {"fields": ["inviter", "server"]}],
         ["Dates", {"fields": ["created_at", "expires_at"]}],
         ["Uses", {"fields": ["uses", "max_uses"]}],
         ["State Flags", {"fields": ["is_deleted", "is_expired"]}],
-    ]
+    )
 
-    add_fieldsets = [
+    add_fieldsets = (
         ["Related Objects", {"fields": ["inviter", "server"]}],
         ["Dates", {"fields": ["expires_at"]}],
         ["Uses", {"fields": ["uses", "max_uses"]}],
         ["State Flags", {"fields": ["is_deleted"]}],
-    ]
+    )
 
-    readonly_fields = [
+    readonly_fields = (
         "id",
         "created_at",
         "expires_at",
@@ -60,7 +60,7 @@ class ServerInviteAdmin(admin.ModelAdmin):
         "uses",
         "max_uses",
         "is_expired",
-    ]
+    )
 
     def get_readonly_fields(self, request, obj=None):
         if not obj:
@@ -80,15 +80,15 @@ class ServerInviteAdmin(admin.ModelAdmin):
 
 
 @admin.register(models.ServerMember)
-class ServerAdmin(admin.ModelAdmin):
-    list_display = ["id", "user", "server", "joined_at"]
-    readonly_fields = ["id", "joined_at"]
+class ServerMemberAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "server", "joined_at")
+    readonly_fields = ("id", "joined_at")
 
-    fieldsets = [
+    fieldsets = (
         ["Basic Info", {"fields": ["id"]}],
         ["Related Objects", {"fields": ["user", "server"]}],
         ["Dates", {"fields": ["joined_at"]}],
-    ]
+    )
 
     def get_queryset(self, request):
         qs = super().get_queryset(request=request)
@@ -96,9 +96,9 @@ class ServerAdmin(admin.ModelAdmin):
 
 
 @admin.register(models.ServerBan)
-class ServerAdmin(admin.ModelAdmin):
-    list_display = ["id", "user", "server", "reason", "created_at"]
-    readonly_fields = ["id", "created_at"]
+class ServerBanAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "server", "reason", "created_at")
+    readonly_fields = ("id", "created_at")
 
     def get_queryset(self, request):
         qs = super().get_queryset(request=request)

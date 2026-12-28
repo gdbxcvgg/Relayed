@@ -1,7 +1,6 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from servers.serializers import ServerSerializer
 from users.serializers import UserSerializer
 
 from . import models
@@ -16,7 +15,7 @@ class RoomSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Room
-        fields = [
+        fields = (
             "id",
             "name",
             "description",
@@ -24,7 +23,7 @@ class RoomSerializer(serializers.ModelSerializer):
             "parent",
             "created_at",
             "server_id",
-        ]
+        )
 
     def get_fields(self):
         fields = super().get_fields()
@@ -43,7 +42,7 @@ class ParialRoomSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Room
-        fields = [
+        fields = (
             "id",
             "name",
             "description",
@@ -51,7 +50,7 @@ class ParialRoomSerializer(serializers.ModelSerializer):
             "parent",
             "created_at",
             "server_id",
-        ]
+        )
 
 
 class RoomDeletedSerializer(serializers.ModelSerializer):
@@ -60,7 +59,7 @@ class RoomDeletedSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Room
-        fields = ["id", "server_id"]
+        fields = ("id", "server_id")
 
 
 class DMRoomSerializer(serializers.ModelSerializer):
@@ -70,9 +69,9 @@ class DMRoomSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = models.Room
-        fields = ["id", "recipients", "room_type"]
+        fields = ("id", "recipients", "room_type")
 
-        read_only_fields = ["id", "room_type"]
+        read_only_fields = ("id", "room_type")
 
     def to_representation(self, instance):
         representation = super().to_representation(instance)

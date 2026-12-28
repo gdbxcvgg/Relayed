@@ -8,8 +8,7 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings.dev")
 
 django_asgi_app = get_asgi_application()
 
-
-from gateway.routing import ws_urlpatterns
+from gateway.routing import ws_urlpatterns  # noqa: E402
 
 application = ProtocolTypeRouter(
     {

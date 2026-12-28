@@ -13,7 +13,7 @@ User = get_user_model()
 
 class RegisterAPIView(generics.CreateAPIView):
     serializer_class = serializers.RegisterSerializer
-    permission_classes = [AllowAny]
+    permission_classes = (AllowAny,)
     queryset = User.objects.none()
 
 
@@ -32,9 +32,7 @@ class UserServerListAPIView(generics.ListAPIView):
     def get_queryset(self):
         from servers.models import Server
 
-        return Server.objects.filter(
-            servermember__user=self.request.user
-        ).select_related("owner")
+        return Server.objects.filter(servermember__user=self.request.user).select_related("owner")
 
 
 class UserServerMemberRetrieveDeleteAPIView(generics.RetrieveDestroyAPIView):
@@ -45,9 +43,7 @@ class UserServerMemberRetrieveDeleteAPIView(generics.RetrieveDestroyAPIView):
 
     def get_object(self):
         qs = self.get_queryset()
-        member = get_object_or_404(
-            qs, server__id=self.kwargs["pk"], user=self.request.user
-        )
+        member = get_object_or_404(qs, server__id=self.kwargs["pk"], user=self.request.user)
         return member
 
     def destroy(self, request, *args, **kwargs):

@@ -19,8 +19,8 @@ class Server(models.Model):
     id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid7)
     owner = models.ForeignKey(User, null=True, on_delete=models.SET_NULL)
 
-    name = models.CharField(max_length=100)
-    icon = models.CharField(max_length=200, null=True, blank=True)
+    name = models.CharField(max_length=100, default="")
+    icon = models.CharField(max_length=200, default="", blank=True)
 
     is_deleted = models.BooleanField(default=False)
 
@@ -86,13 +86,14 @@ class ServerInvite(models.Model):
 
     @property
     def is_expired(self):
-        if not self.expires_at and not self.max_uses:
+        can_expire = self.expires_at and self.max_uses
+        no_uses_left = self.max_uses and self.uses >= self.max_uses
+        expired_by_time = self.expires_at and (timezone.now() > self.expires_at)
+
+        if not can_expire:
             return False
 
-        if self.max_uses and self.uses >= self.max_uses:
-            return True
-
-        if self.expires_at and (timezone.now() > self.expires_at):
+        elif no_uses_left or expired_by_time:
             return True
 
         return False
@@ -107,11 +108,17 @@ class ServerMember(models.Model):
     joined_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        constraints = [
-            models.UniqueConstraint(
-                fields=["user", "server"], name="unique_user_per_server"
-            )
-        ]
+        constraints = (
+            models.UniqueConstraint(fields=["user", "server"], name="unique_user_per_server"),
+        )
+
+    def __str__(self):
+        server_name = self.server.name
+        server_id = self.server.is_deleted
+        username = self.user.username
+        user_id = self.user.id
+
+        return f"Server: {server_name} ({server_id}) | User: {username} ({user_id})"
 
 
 class ServerBan(models.Model):
@@ -120,6 +127,14 @@ class ServerBan(models.Model):
     user = models.ForeignKey(User, null=True, on_delete=models.CASCADE)
     server = models.ForeignKey(Server, on_delete=models.CASCADE)
 
-    reason = models.CharField(max_length=200, null=True, blank=True)
+    reason = models.CharField(max_length=200, default="", blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        server_name = self.server.name
+        server_id = self.server.is_deleted
+        username = self.user.username
+        user_id = self.user.id
+
+        return f"Server: {server_name} ({server_id}) | User: {username} ({user_id})"

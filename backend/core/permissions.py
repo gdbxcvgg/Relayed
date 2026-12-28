@@ -9,9 +9,7 @@ class BasePermission(permissions.BasePermission):
         v = obj
         for attr in path.split("."):
             if not hasattr(v, attr):
-                raise AttributeError(
-                    f"Object {obj.id} does not have an attribute of {path}"
-                )
+                raise AttributeError(f"Object {obj.id} does not have an attribute of {path}")
             v = getattr(v, attr)
         return v
 

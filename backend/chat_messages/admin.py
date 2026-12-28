@@ -5,7 +5,7 @@ from . import models
 
 @admin.register(models.Message)
 class MessageAdmin(admin.ModelAdmin):
-    list_display = [
+    list_display = (
         "id",
         "room",
         "author",
@@ -14,16 +14,16 @@ class MessageAdmin(admin.ModelAdmin):
         "edited_at",
         "content",
         "is_deleted",
-    ]
+    )
 
-    readonly_fields = ["id", "created_at", "author", "room"]
+    readonly_fields = ("id", "created_at", "author", "room")
 
-    fieldsets = [
+    fieldsets = (
         ["Basic Info", {"fields": ["id", "content"]}],
         ["Related objects", {"fields": ["author", "room"]}],
         ["Dates", {"fields": ["created_at", "edited_at"]}],
         ["Flags", {"fields": ["is_deleted"]}],
-    ]
+    )
 
     def get_queryset(self, request):
         qs = super().get_queryset(request=request)

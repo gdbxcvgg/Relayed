@@ -9,9 +9,7 @@ class UsernameCharactersValidator(validators.RegexValidator):
     "Accept only letters, numbers, underscores (_) and dots (.)"
 
     regex = r"^[a-zA-Z0-9_.]+$"
-    message = (
-        "Username may only include letters, numbers, underscores (_) and dots (.)."
-    )
+    message = "Username may only include letters, numbers, underscores (_) and dots (.)."
 
 
 class User(AbstractUser):
@@ -27,14 +25,14 @@ class User(AbstractUser):
     email = models.EmailField(unique=True)
     date_of_birth = models.DateField(null=True, blank=True)
 
-    display_name = models.CharField(max_length=100, null=True, blank=True)
-    avatar = models.CharField(max_length=200, null=True, blank=True)
+    display_name = models.CharField(max_length=100, default="", blank=True)
+    avatar = models.CharField(max_length=200, default="", blank=True)
 
     first_name = None
     last_name = None
 
     USERNAME_FIELD = "email"
-    REQUIRED_FIELDS = ["username"]
+    REQUIRED_FIELDS = ("username",)
 
     def clean(self):
         super().clean()

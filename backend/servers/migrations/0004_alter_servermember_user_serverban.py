@@ -8,7 +8,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("servers", "0003_servermember_unique_user_per_server"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
